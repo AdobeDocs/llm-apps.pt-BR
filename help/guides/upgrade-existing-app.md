@@ -1,9 +1,9 @@
 ---
 title: Atualizar um aplicativo existente
 description: Atualize o tempo de execução e o EDS SDK de um aplicativo Adobe LLM mais antigo antes de habilitar o Adobe Analytics ou o Customer Journey Analytics.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '803'
+source-wordcount: '806'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ Use este guia somente se o aplicativo usar o `@adobe/llm-apps-runtime` anterior 
 
 ## Antes de começar {#before-you-begin}
 
-Você precisa acessar o repositório do manipulador e, para aplicativos com widgets EDS, o repositório EDS vinculado ao seu aplicativo. Se seu aplicativo usa a infraestrutura gerenciada do [!DNL LLM Apps], solicite acesso ao código antes de fazer atualizações. Consulte [Usar [!DNL LLM Apps] infraestrutura gerenciada](/help/guides/create-app.md#adobe-managed-infrastructure).
+Você precisa acessar o repositório do manipulador e, para aplicativos com widgets EDS, o repositório EDS vinculado ao seu aplicativo. Para um aplicativo Playground, [convide-se como colaborador](/help/guides/create-app.md#playground-repository-access) antes de fazer atualizações. Consulte [Trabalhar nos repositórios do Playground](/help/guides/create-app.md#playground-repository-access).
 
 Não é necessário criar outro aplicativo. Atualize somente os componentes abaixo das versões compatíveis. Você pode reutilizar a configuração existente do Adobe que atende aos [requisitos de configuração do Analytics](/help/guides/analytics-setup.md#setup-checklist).
 

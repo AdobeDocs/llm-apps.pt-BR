@@ -1,9 +1,9 @@
 ---
 title: Personalizar um manipulador de ação gerado
 description: Entenda o contrato do manipulador de aplicativos LLM do Adobe, substitua os dados de amostra gerados e mantenha a saída do manipulador alinhada com o widget.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '895'
+source-wordcount: '897'
 ht-degree: 0%
 ---
 
@@ -19,7 +19,7 @@ A plataforma cria um manipulador de trabalho para cada ação gerada. Inicialmen
 
 ## Localizar o manipulador gerado
 
-Abra o repositório do manipulador conectado durante a [configuração de infraestrutura](/help/guides/create-app.md). Se você usa a infraestrutura gerenciada do [!DNL LLM Apps], solicite acesso ao código antes de continuar.
+Abra o repositório do manipulador conectado quando você [criou o aplicativo](/help/guides/create-app.md). Para um aplicativo Playground, [convide-se como colaborador](/help/guides/create-app.md#playground-repository-access) primeiro.
 
 ```text
 actions/

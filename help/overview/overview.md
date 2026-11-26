@@ -1,9 +1,9 @@
 ---
 title: Uma visão geral dos aplicativos Adobe LLM
 description: Saiba o que são os aplicativos Adobe LM, como funcionam e como começar a criar seu aplicativo.
-source-git-commit: 5a0959012e11cc46850cb5efd6e48e5258e54b0f
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '604'
+source-wordcount: '631'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 
 O [!DNL Adobe LLM Apps] permite que sua marca ofereça ações úteis — como descoberta de produtos, verificações de disponibilidade ou reservas de serviços — dentro de assistentes de IA com suporte, como o [!DNL ChatGPT] e o [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504879/?captions=por_br&learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 Você pode abrir [!DNL LLM Apps] de [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) ou ir diretamente para [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -47,7 +47,7 @@ A função do lado do servidor executada quando a plataforma LLM chama uma açã
 
 ### Widget {#widgets-eds}
 
-A resposta visual mostrada com a resposta do LLM, como um cartão, carrossel ou tabela. Os widgets gerados são blocos em um repositório [!DNL Edge Delivery Services] (EDS). Com a infraestrutura gerenciada do [!DNL LLM Apps], a Adobe prepara e hospeda o repositório para você. Como alternativa, conecte seu próprio repositório.
+A resposta visual mostrada com a resposta do LLM, como um cartão, carrossel ou tabela. Os widgets gerados são blocos em um repositório [!DNL Edge Delivery Services] (EDS). Em um aplicativo Playground, o Adobe prepara e hospeda o repositório para você. Como alternativa, conecte seu próprio repositório.
 
 ### Servidor MCP
 
@@ -71,10 +71,10 @@ Para obter detalhes técnicos sobre o que criar e como os componentes funcionam 
 
 ## Introdução {#choose-your-journey}
 
-A criação de um aplicativo e de suas ações são etapas separadas:
+Crie seu aplicativo em três etapas:
 
-1. [Configurar a infraestrutura](/help/guides/create-app.md). Use a infraestrutura gerenciada do [!DNL LLM Apps] para uma configuração rápida ou use seus próprios repositórios adicionados ao [!DNL Cloud Manager].
-2. [Crie suas ações](/help/guides/creating-actions.md). Peça à plataforma que analise seu site e gere ações ou crie você mesmo.
+1. [Crie seu aplicativo](/help/guides/create-app.md). Selecione **[!UICONTROL Testar no Playground]** para obter um aplicativo pronto para teste criado em seu site ou **[!UICONTROL Criar Aplicativo LLM]** para usar seus próprios repositórios adicionados a [!DNL Cloud Manager].
+2. [Crie suas ações](/help/guides/creating-actions.md). Um aplicativo do Playground gera, revisa e implanta suas ações no Stage automaticamente. Para um aplicativo com seus próprios repositórios, peça à plataforma que analise seu site e gere ações ou crie você mesmo.
 3. [Implante e teste o aplicativo](/help/guides/deploy-your-app.md). Revise o trabalho gerado, implante no ambiente de preparo e teste em uma plataforma de LLM compatível.
 
 A geração automática oferece um ponto de partida com comportamento de amostra. Antes de disponibilizar o aplicativo para os clientes, [conecte os manipuladores aos seus sistemas](/help/guides/customize-handler.md) e [personalize os widgets](/help/guides/widgets.md).

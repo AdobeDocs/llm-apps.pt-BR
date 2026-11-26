@@ -1,75 +1,104 @@
 ---
-title: Configuração da infraestrutura
-description: Crie um aplicativo Adobe LLM usando a infraestrutura gerenciada de aplicativos LLM ou seus próprios repositórios adicionados ao Cloud Manager.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+title: Criar seu aplicativo
+description: Crie um aplicativo Adobe LLM no Playground a partir de seu site ou com seus próprios repositórios adicionados ao Cloud Manager.
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1947'
+source-wordcount: '2462'
 ht-degree: 0%
 ---
 
-# Configuração da infraestrutura {#create-first-app}
+# Criar seu aplicativo {#create-first-app}
 
 >[!IMPORTANT]
 >
 >Aplicativos LLM está disponível para todos os clientes do AEM Sites Cloud Service para desenvolver e gerenciar seus próprios aplicativos. Depois que a medição for iniciada, cada chamada de aplicativo será contabilizada nas Solicitações de conteúdo do AEM Sites do cliente. A Adobe anunciará a taxa de medição e a data de início antes de a medição entrar em vigor.
 
-A infraestrutura é a base técnica do seu aplicativo: os repositórios que armazenam seu código e os serviços que executam seus manipuladores de ação e fornecem seus widgets aos usuários.
+Um aplicativo LLM precisa de dois repositórios, um para seus manipuladores de ação e um para seus widgets, além dos serviços que os executam. Conforme explicado na [visão geral](/help/overview/overview.md#key-concepts), um **manipulador de ações** executa uma tarefa, como localizar produtos, enquanto um **widget** apresenta o resultado como uma experiência interativa na conversa. [!DNL Adobe I/O Runtime] executa os manipuladores implantados e [!DNL Edge Delivery Services] fornece os widgets.
 
-Conforme explicado na [visão geral](/help/overview/overview.md#key-concepts), um **manipulador de ações** executa uma tarefa, como localizar produtos, enquanto um **widget** apresenta o resultado como uma experiência interativa na conversa.
+**Neste guia:** saiba como escolher entre o Playground e seus próprios repositórios e como criar o aplicativo com cada opção. Em seguida, teste o aplicativo Playground ou continue para [Criar ações](/help/guides/creating-actions.md) para um aplicativo com seus próprios repositórios.
 
-[!DNL LLM Apps] armazena o código-fonte do manipulador e do widget em dois repositórios separados:
+## Escolha como criar seu aplicativo {#choose-option}
 
-- **Repositório de ações** — contém os manipuladores do lado do servidor e seus testes.
-- **Repositório de widgets** — contém o código e os estilos dos widgets interativos.
+Abra os [Aplicativos Adobe LLM](https://experience.adobe.com/llm-apps). A página de boas-vindas oferece duas maneiras de criar um aplicativo:
 
-Por exemplo, um manipulador de pesquisa de produto recupera produtos correspondentes e seu widget os exibe como cartões de produto. Os repositórios armazenam esse código; o Adobe I/O Runtime executa os manipuladores implantados e o Edge Delivery Services fornece os widgets.
+![Página de boas-vindas — crie um aplicativo LLM e experimente no Playground; as duas opções estão marcadas em vermelho](/help/assets/guide-infrastructure/create-options.png)
 
-O assistente de configuração prepara esses repositórios e conecta os serviços de que seu aplicativo precisa. Escolha uma das duas opções:
-
-- **[!DNL LLM Apps]infraestrutura gerenciada** é a maneira mais rápida de começar. O Adobe cria e hospeda os repositórios para seus manipuladores de ação e widgets, de modo que você não precisa configurar repositórios sozinho.
-- **Seus próprios repositórios** mantenha o código do aplicativo nos repositórios que possui, adicionados a [!DNL Cloud Manager]. Eles podem ser hospedados em [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. A plataforma inicializa repositórios vazios com os arquivos de projeto necessários, de modo que não é necessário preparar o código de ação ou widget antecipadamente.
-
-**Neste guia:** saiba como escolher uma opção de infraestrutura e criar seu aplicativo com o assistente de configuração. Após a instalação, continue em [Criar ações](/help/guides/creating-actions.md).
-
-A criação do aplicativo **não** inicia a geração da ação. Inicie a geração de ação separadamente da página do aplicativo.
-
-## Abrir o assistente criar aplicativo
-
-Abra os [Aplicativos Adobe LLM](https://experience.adobe.com/llm-apps). Na página de boas-vindas, selecione **[!UICONTROL Introdução]**. Se você já tiver um aplicativo aberto, use o seletor de aplicativos e selecione **[!UICONTROL Criar novo aplicativo]**.
-
-O assistente **[!UICONTROL Criar Aplicativo LLM]** começa com **[!UICONTROL Introdução]**. Escolha como configurar o ambiente técnico.
-
-![Criar seu aplicativo LLM — Comece com Deixe-nos lidar com ele e usar minha configuração do Cloud Manager; o contorno vermelho marca a opção de repositório próprio](/help/assets/guide-infrastructure/setup-choice.png)
-
-| Opção de infraestrutura | Selecionar no assistente | O que significa |
+| | **[!UICONTROL Testar no Playground]** | **[!UICONTROL Criar aplicativo LLM]** |
 |---|---|---|
-| **[!DNL LLM Apps]infraestrutura gerenciada** | **[!UICONTROL Deixe-nos lidar com isso]** | A Adobe cria e gerencia os repositórios e serviços conectados para seu aplicativo. O acesso ao código está disponível mediante solicitação. |
-| **Seus próprios repositórios** | **[!UICONTROL Usar minha configuração do Cloud Manager]** | Você seleciona dois repositórios adicionados a [!DNL Cloud Manager]: um para manipuladores de ação e outro para widgets. A plataforma os inicializa se estiverem vazios. |
+| Use-o para | Explore a experiência em minutos com um aplicativo pronto para testar criado em seu site. | Crie um aplicativo nos repositórios que possui. |
+| Você fornece | Um nome de aplicativo, o URL do site, um programa AEM e uma região de dados. | Dois repositórios adicionados a [!DNL Cloud Manager], um nome de aplicativo e uma região de dados. |
+| Repositórios | O Adobe os cria e hospeda em [!DNL GitHub]. Você pode convidar colaboradores para trabalharem neles. | Seus repositórios, em [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. |
+| Ações | O Adobe analisa o site, gera as ações, as revisa e implanta o aplicativo no Stage automaticamente, geralmente em 30 a 40 minutos. | Você inicia a geração de ação a partir da página do aplicativo ou cria ações por conta própria, depois as revisa e implanta. |
+| Próxima etapa | [Testar o aplicativo](#use-the-playground) com o link de teste. | [Criar ações](/help/guides/creating-actions.md). |
 
-Ambas as opções oferecem suporte à geração de ação automática posteriormente. Nenhuma opção requer que você grave ações manualmente.
+A interface descreve o Playground como um ambiente de sandbox: o site de produção, os aplicativos e as configurações existentes não são alterados. Mover um aplicativo do Playground para seus próprios repositórios ainda não está disponível. Consulte [Mover para seus próprios repositórios](#move-to-your-own-repositories).
 
-## Usar infraestrutura gerenciada [!DNL LLM Apps] {#adobe-managed-infrastructure}
+## Criar um aplicativo Playground {#playground}
 
-Use essa opção para permitir que a Adobe configure e gerencie os repositórios e serviços conectados para seu aplicativo. Não é necessário criar repositórios ou instalar [!DNL GitHub] aplicativos você mesmo.
+1. Na página de boas-vindas, selecione **[!UICONTROL Testar no Playground]**. Você também pode selecionar **[!UICONTROL Criar um aplicativo do Playground]** no menu ao lado de **Seu aplicativo** na página de um aplicativo com seus próprios repositórios.
+1. Insira o **[!UICONTROL Nome do Aplicativo LLM]**. Use um nome que identifique a marca ou experiência, como *Frescopa Coffee*.
+1. Insira a **[!UICONTROL URL do site]** de um site público que represente os produtos, serviços ou tarefas do cliente da sua marca, por exemplo `https://frescopa.coffee/`. A plataforma analisa este site para gerar as ações do aplicativo. Use um site que você está autorizado a analisar.
+1. Selecione **[!UICONTROL Verificar site]**. A plataforma abre o site da mesma forma que durante a geração, o que pode levar até um minuto. Continuar quando **[!UICONTROL Acessarmos seu site.]** é exibida. Se a verificação informar que o site não pode ser acessado, corrija o endereço e verifique novamente.
+1. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, selecione um programa do AEM. Usuários com a função de Desenvolvedor do AEM nesse programa podem criar e implantar o aplicativo. Seu programa do AEM não foi alterado.
+1. Em **[!UICONTROL região de dados do Application Insights]**, escolha **[!UICONTROL Estados Unidos (EUA)]** ou **[!UICONTROL Europa (UE)]**.
+1. Selecione **[!UICONTROL Criar aplicativo]**.
 
-1. Selecione **[!UICONTROL Let us handle it]**.
-2. Selecione **[!UICONTROL Próxima etapa]**.
-3. Conclua os [detalhes do aplicativo](#app-details).
-4. Selecione **[!UICONTROL Criar aplicativo]**.
+![Criar seu aplicativo LLM — Detalhes do aplicativo Playground com o nome do aplicativo, uma URL de site verificada, o programa AEM e a região de dados; a estrutura de tópicos vermelha marca a URL do site e Verificar site](/help/assets/guide-infrastructure/playground-app-details.png)
 
-A página do aplicativo mostra **[!UICONTROL Configurando seu aplicativo]** enquanto o Adobe prepara os repositórios e conecta o site do widget. A interface do usuário indica que a configuração geralmente leva de 1 a 2 minutos; as ações, os testes e a implantação permanecem indisponíveis até que a configuração esteja pronta.
+>[!IMPORTANT]
+>
+>O programa AEM e a região de dados do Application Insights não podem ser alterados após a criação do aplicativo. A região determina onde os dados do Application Insights do aplicativo são armazenados.
 
-![Configuração do aplicativo — a Adobe está preparando a infraestrutura do aplicativo](/help/assets/guide-infrastructure/provisioning.png)
+Para sair sem criar o aplicativo, selecione **[!UICONTROL Cancelar]** e **[!UICONTROL Descartar]**.
 
-Se a instalação falhar, leia o erro e selecione **[!UICONTROL Repetir]**. Se a página não puder verificar o progresso, a instalação continuará em segundo plano; selecione **[!UICONTROL Verificar novamente]** para se reconectar.
+### Aguarde o Playground ficar pronto {#playground-setup}
 
-Quando a instalação for concluída, continue com [Criar ações](/help/guides/creating-actions.md).
+A página do aplicativo mostra **[!UICONTROL Estamos configurando seu playground]** com o estágio atual, desde a configuração do espaço de trabalho e a criação de ações até a criação do ambiente de teste. A configuração geralmente leva de 30 a 40 minutos. Você pode sair da página; a configuração continua em segundo plano.
 
-## Usar seus próprios repositórios {#your-own-repositories}
+Durante a configuração, a plataforma:
 
-Selecione **[!UICONTROL Usar minha configuração do Cloud Manager]** e **[!UICONTROL Próxima etapa]**. Esse caminho tem quatro etapas do assistente:
+1. Cria os repositórios do aplicativo e conecta o site do widget.
+1. Analisa o site e identifica as tarefas do cliente para o aplicativo.
+1. Gera as ações: metadados, manipuladores com testes e widgets.
+1. Revisa as ações geradas e implanta o aplicativo no preparo.
 
-**Introdução → Configuração da infraestrutura de ação → Configuração da infraestrutura do widget → Detalhes do aplicativo.**
+Se a instalação falhar, leia a mensagem em **[!UICONTROL A instalação não foi concluída]** e selecione **[!UICONTROL Repetir]**. Se a página não puder verificar o progresso, a instalação continuará em segundo plano; selecione **[!UICONTROL Verificar novamente]**. Se a página mostrar **[!UICONTROL Seu aplicativo não foi implantado no Palco]**, [examine as ações](/help/guides/creating-actions.md#review-generated-actions) e [implante o aplicativo](/help/guides/deploy-your-app.md) você mesmo.
+
+>[!IMPORTANT]
+>
+>Os manipuladores gerados usam dados de amostra representativos do seu site. O Playground não conecta seu aplicativo a APIs de produção, inventário em tempo real, serviços de pagamento ou sistemas de reserva.
+
+### Usar o Playground {#use-the-playground}
+
+Quando a instalação for concluída, a página do aplicativo mostrará **Seu caminho para iniciar** e **Como usar o playground**:
+
+![Página do aplicativo Playground — Seu caminho para iniciar, o link Testar ambiente, as ações geradas com visualizações de widget e implantar; os contornos vermelhos marcam Copiar URL, Gerenciar ações e Implantar](/help/assets/guide-infrastructure/playground-home.png)
+
+1. **Teste seu aplicativo e compartilhe o link com seus colegas de equipe.** Selecione **[!UICONTROL Copiar URL]** para copiar o link **[!UICONTROL Ambiente de teste]**, a URL do servidor do MCP de Preparo do aplicativo. Use-o para testar o aplicativo no [ChatGPT](/help/guides/test-in-chatgpt.md) ou no [Claude](/help/guides/test-in-claude.md) e compartilhe-o com a sua equipe. Selecione **[!UICONTROL Ver diretrizes]** para diretrizes de teste.
+1. **Verifique as ações e os widgets que criamos para você.** Cada cartão mostra uma ação e uma pré-visualização do widget. Selecione **[!UICONTROL Gerenciar ações]** para abrir as ações, editá-las ou adicionar novas ações. Consulte [Revisar as ações geradas](/help/guides/creating-actions.md#review-generated-actions).
+1. **Personalize seu aplicativo e implante suas alterações.** Altere a lógica de negócios no repositório do manipulador ou a interface no repositório do widget e selecione **[!UICONTROL Implantar]**. Selecione **[!UICONTROL Guia de personalização]** para obter ajuda. Consulte [Personalizar um manipulador gerado](/help/guides/customize-handler.md) e [Personalizar um widget gerado](/help/guides/widgets.md).
+
+### Trabalhar nos repositórios do Playground {#playground-repository-access}
+
+O Adobe hospeda os repositórios do aplicativo Playground em [!DNL GitHub]. Para trabalhar neles, abra as **[!UICONTROL Configurações]** e **[!UICONTROL Geral]** do aplicativo. Em **[!UICONTROL Acesso ao repositório]**:
+
+1. Insira um **[!UICONTROL nome de usuário do GitHub]**. Os colaboradores não precisam pertencer à sua organização.
+1. Em **[!UICONTROL Acesso]**, selecione **[!UICONTROL Pode editar]** ou **[!UICONTROL Pode visualizar]**.
+1. Selecione **[!UICONTROL Convidar]**.
+
+![Configurações do aplicativo — Seção do repositório com nomes de repositório mascarados e acesso ao Repositório com os controles de nome de usuário, Acesso e Convite do GitHub descritos](/help/assets/guide-infrastructure/playground-repository-access.png)
+
+Cada convite dá acesso a ambos os repositórios. Um aplicativo pode ter até 10 colaboradores. A seção **[!UICONTROL Repositório]** acima lista os repositórios; eles não podem ser alterados após a criação do aplicativo.
+
+### Mover para seus próprios repositórios {#move-to-your-own-repositories}
+
+**O caminho para a inicialização** continua com **Migrar**, **Enviar para plataformas** e **Ativar**. A migração de um aplicativo do Playground para seus próprios repositórios ainda não está disponível. Para mover para repositórios que você possui agora, [crie um aplicativo com seus próprios repositórios](#your-own-repositories); a plataforma ainda gera suas ações do site. Você também pode entrar em contato com o Suporte da AEM para obter ajuda sobre como mover o aplicativo.
+
+## Criar um aplicativo com seus próprios repositórios {#your-own-repositories}
+
+Na página de boas-vindas, selecione **[!UICONTROL Criar Aplicativo LLM]**. Você também pode selecionar **[!UICONTROL Criar um novo aplicativo]** no menu ao lado de **Seu aplicativo** na página de um aplicativo com seus próprios repositórios. O assistente **[!UICONTROL Criar seu Aplicativo LLM]** tem três etapas:
+
+**Configuração da infraestrutura de ação → Configuração da infraestrutura do widget → Detalhes do aplicativo.**
 
 O [!DNL LLM Apps] alcança seus repositórios por meio do [!DNL Cloud Manager], usando sua conta da Adobe. Você não instala um aplicativo [!DNL GitHub].
 
@@ -77,7 +106,7 @@ O [!DNL LLM Apps] alcança seus repositórios por meio do [!DNL Cloud Manager], 
 
 - Acesso ao programa [!DNL Cloud Manager] ao qual o aplicativo pertencerá.
 - Dois repositórios, um para manipuladores de ação e outro para widgets. Repositórios vazios são adequados, incluindo um repositório que contém somente o arquivo README cujo host Git foi criado.
-- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/pt-br/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
+- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
 
 Somente os repositórios que você hospeda são listados. Repositórios hospedados pela Adobe em [!DNL Cloud Manager] não são suportados.
 
@@ -176,12 +205,10 @@ Se a validação falhar, siga a mensagem para verificar o [acesso ao site do AEM
 
 ## Inserir detalhes do aplicativo {#app-details}
 
-Ambas as opções de infraestrutura terminam com **[!UICONTROL Detalhes do aplicativo]**.
-
-![Detalhes do aplicativo — Nome do Aplicativo LLM inserido, o programa AEM definido no repositório do Cloud Manager e a região de dados do Application Insights](/help/assets/guide-infrastructure/app-details.png)
+A última etapa do assistente é **[!UICONTROL Detalhes do aplicativo]**.
 
 1. Insira o **[!UICONTROL Nome do Aplicativo LLM]**. Use um nome que identifique a marca ou experiência, como *Frescopa Coffee*.
-2. Selecione o **[!UICONTROL programa AEM]** ao qual o aplicativo pertence. Se você tiver acesso a apenas um programa, o assistente selecionará esse programa automaticamente. Com seus próprios repositórios, o programa é o programa do repositório de ações e não pode ser alterado aqui.
+2. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, o assistente mostra o programa do seu repositório de ações. Ela não pode ser alterada aqui.
 3. Em **[!UICONTROL região de dados do Application Insights]**, escolha **[!UICONTROL Estados Unidos (EUA)]** ou **[!UICONTROL Europa (UE)]**.
 4. Selecione **[!UICONTROL Criar aplicativo]**.
 
@@ -191,7 +218,7 @@ Ambas as opções de infraestrutura terminam com **[!UICONTROL Detalhes do aplic
 
 Se nenhum programa do AEM estiver disponível, peça acesso ao administrador. Se o carregamento dos programas falhar, selecione **[!UICONTROL Repetir o carregamento dos programas]**.
 
-O assistente abre a página do aplicativo após a criação. Com a infraestrutura gerenciada [!DNL LLM Apps], aguarde a conclusão da configuração da infraestrutura antes de continuar.
+O assistente abre a página do aplicativo após a criação. A criação do aplicativo **não** inicia a geração da ação; inicie-a a partir da página do aplicativo.
 
 Para verificar os repositórios mais tarde, abra as **[!UICONTROL Configurações]** do aplicativo. A seção **[!UICONTROL Repositório]** mostra o programa e o nome de cada repositório e, para um repositório de widgets que use o Bring Your Own Git, o site e a origem de EDS. Os repositórios não podem ser alterados após a criação do aplicativo.
 
@@ -199,8 +226,9 @@ Para verificar os repositórios mais tarde, abra as **[!UICONTROL Configuraçõe
 
 Os aplicativos criados anteriormente com o aplicativo [!DNL GitHub] do Adobe LLM continuam trabalhando com os repositórios existentes.
 
-## Próximo: criar as ações
+## Próximas etapas
 
-Seu aplicativo agora tem sua infraestrutura, mas nenhuma ação gerada ainda. Continue com [Criar ações](/help/guides/creating-actions.md) para analisar um site ou escolher a criação de ação manual.
+- **Aplicativo de playground:** [teste-o](#use-the-playground) com o link de teste e [personalize os manipuladores](/help/guides/customize-handler.md) e [widgets](/help/guides/widgets.md).
+- **Aplicativo com seus próprios repositórios:** continue com [Crie ações](/help/guides/creating-actions.md) para analisar um site ou criar ações você mesmo.
 
 Para obter a relação entre metadados de ação, manipuladores, widgets e o servidor MCP implantado, consulte [Como um aplicativo é conectado](/help/guides/app-architecture.md).

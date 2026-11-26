@@ -1,9 +1,9 @@
 ---
 title: Desenvolvimento e teste do manipulador local
 description: Manipule a estrutura do projeto, os comandos do servidor local, o teste de MCP e o teste de unidade para aplicativos Adobe LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '677'
+source-wordcount: '680'
 ht-degree: 0%
 ---
 
@@ -21,7 +21,7 @@ Use essa referência ao desenvolver manipuladores localmente. Para obter o contr
 - npm.
 - Um clone local do repositório do manipulador vinculado.
 
-Para a infraestrutura gerenciada [!DNL LLM Apps], solicite acesso ao repositório antes de seguir esta referência. A execução do manipulador local não requer credenciais do Adobe, mas os serviços upstream protegidos ainda exigem seu próprio acesso autorizado.
+Para um aplicativo Playground, [convide-se como colaborador](/help/guides/create-app.md#playground-repository-access) antes de seguir esta referência. A execução do manipulador local não requer credenciais do Adobe, mas os serviços upstream protegidos ainda exigem seu próprio acesso autorizado.
 
 ## Estrutura de projeto
 
