@@ -1,9 +1,9 @@
 ---
 title: Criar seu aplicativo
 description: Crie um aplicativo Adobe LLM no Playground a partir de seu site ou com seus próprios repositórios adicionados ao Cloud Manager.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
 workflow-type: tm+mt
-source-wordcount: '2462'
+source-wordcount: '2451'
 ht-degree: 0%
 ---
 
@@ -29,7 +29,6 @@ Abra os [Aplicativos Adobe LLM](https://experience.adobe.com/llm-apps). A págin
 | Você fornece | Um nome de aplicativo, o URL do site, um programa AEM e uma região de dados. | Dois repositórios adicionados a [!DNL Cloud Manager], um nome de aplicativo e uma região de dados. |
 | Repositórios | O Adobe os cria e hospeda em [!DNL GitHub]. Você pode convidar colaboradores para trabalharem neles. | Seus repositórios, em [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. |
 | Ações | O Adobe analisa o site, gera as ações, as revisa e implanta o aplicativo no Stage automaticamente, geralmente em 30 a 40 minutos. | Você inicia a geração de ação a partir da página do aplicativo ou cria ações por conta própria, depois as revisa e implanta. |
-| Próxima etapa | [Testar o aplicativo](#use-the-playground) com o link de teste. | [Criar ações](/help/guides/creating-actions.md). |
 
 A interface descreve o Playground como um ambiente de sandbox: o site de produção, os aplicativos e as configurações existentes não são alterados. Mover um aplicativo do Playground para seus próprios repositórios ainda não está disponível. Consulte [Mover para seus próprios repositórios](#move-to-your-own-repositories).
 
@@ -106,7 +105,7 @@ O [!DNL LLM Apps] alcança seus repositórios por meio do [!DNL Cloud Manager], 
 
 - Acesso ao programa [!DNL Cloud Manager] ao qual o aplicativo pertencerá.
 - Dois repositórios, um para manipuladores de ação e outro para widgets. Repositórios vazios são adequados, incluindo um repositório que contém somente o arquivo README cujo host Git foi criado.
-- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/pt-br/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
+- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
 
 Somente os repositórios que você hospeda são listados. Repositórios hospedados pela Adobe em [!DNL Cloud Manager] não são suportados.
 
