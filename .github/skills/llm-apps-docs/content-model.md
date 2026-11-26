@@ -1,7 +1,7 @@
 ---
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '717'
+source-wordcount: '805'
 ht-degree: 0%
 ---
 # Modelo de conteúdo e terminologia
@@ -61,9 +61,10 @@ Começa com um sintoma observável.
 
 - **Aplicativos Adobe LLM** — nome completo do produto na primeira menção.
 - **Aplicativo LLM** — um aplicativo gerenciado pelo produto.
-- **Infraestrutura gerenciada de Aplicativos LLM** — infraestrutura criada e gerenciada pelo Adobe; selecione **Let us handle it** no assistente create-app. Não descreva essa opção como somente de avaliação ou faça declarações não confirmadas sobre a qualificação da produção.
-- **Eu mesmo vou configurá-lo** — opção de assistente para conectar seus próprios repositórios, não é um requisito para gravar ações manualmente. O caminho padrão começa com dois repositórios vazios que a plataforma inicializa; projetos existentes compatíveis são opcionais.
-- **Criar ações automaticamente** — opção de criação de ação recomendada na página do aplicativo após a configuração da infraestrutura.
+- **Playground** — a opção hospedada pela Adobe: **Tente no Playground** na página de boas-vindas ou **Crie um aplicativo do Playground** no menu do aplicativo. O Adobe cria e hospeda os repositórios GitHub, gera ações do site, as revisa e implanta no preparo. Antigamente &quot;Infraestrutura gerenciada de aplicativos LLM&quot; (**Deixe-nos lidar com isso**); não use os termos antigos. Use a descrição da própria interface do usuário (ambiente de sandbox; migração ainda não disponível) e não faça outras solicitações de qualificação de produção.
+- **Criar aplicativo LLM** — entrada de página de boas-vindas para um aplicativo com seus próprios repositórios adicionados ao Cloud Manager (assistente: Configuração da infraestrutura da ação → Configuração da infraestrutura do widget → Detalhes do aplicativo). Não é um requisito para gravar ações manualmente; o caminho padrão começa com dois repositórios vazios que a plataforma inicializa, e projetos existentes compatíveis são opcionais.
+- **Acesso ao repositório** — Configurações > Seção geral onde os aplicativos do Playground convidam colaboradores do GitHub (Pode editar/Pode visualizar até 10).
+- **Criar ações automaticamente** — escolha de criação de ação recomendada na página de aplicativo de um aplicativo com seus próprios repositórios.
 - **Criar minhas ações** — botão que inicia a geração de ação baseada no site.
 - **Ação** — recurso exposto à plataforma LLM.
 - **Metadados de ação** — nome, descrição, esquema, anotações, visibilidade e configuração de widget armazenados por aplicativos LLM.
@@ -85,8 +86,8 @@ O produto é independente de plataforma: seu servidor MCP funciona com qualquer 
 ## Sequência de leitura recomendada
 
 1. Visão geral.
-2. Crie um aplicativo usando a infraestrutura gerenciada dos Aplicativos LLM ou seus próprios repositórios.
-3. Inicie a geração de ação baseada no site a partir da página do aplicativo e revise as ações geradas.
+2. Crie um aplicativo: um aplicativo Playground (ações geradas e implantadas automaticamente no Stage) ou um aplicativo com seus próprios repositórios.
+3. Para um aplicativo com seus próprios repositórios, inicie a geração de ação baseada no site a partir da página do aplicativo. Revise as ações geradas.
 4. Implante para preparar e testar em uma plataforma LLM compatível.
 5. Personalize manipuladores e widgets gerados.
 6. Implante o aplicativo personalizado para produção.

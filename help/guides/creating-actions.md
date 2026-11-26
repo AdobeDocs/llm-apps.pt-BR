@@ -1,9 +1,9 @@
 ---
 title: Criar ações
 description: Gere ações do aplicativo Adobe LLM a partir de um site público, siga o progresso da geração, revise o trabalho gerado ou escolha a criação de ação manual.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
-source-wordcount: '1047'
+source-wordcount: '1074'
 ht-degree: 0%
 ---
 
@@ -15,13 +15,16 @@ ht-degree: 0%
 
 As ações são os recursos que seu aplicativo oferece em uma conversa do LLM, como encontrar produtos, verificar a disponibilidade ou reservar um serviço. Cada manipulador de ação executa a tarefa e um widget opcional apresenta o resultado.
 
-Após a [configuração de infraestrutura](/help/guides/create-app.md), escolha como criar ações na página do aplicativo. A geração automática está disponível com a infraestrutura gerenciada do [!DNL LLM Apps] e seus próprios repositórios.
+A forma como você obtém as ações depende de como você [criou o aplicativo](/help/guides/create-app.md):
 
-**Neste guia:** Aprenda a gerar ações do seu site ou criá-las você mesmo. Para geração automática, inicie o processo e revise os resultados antes de implantar e testar o aplicativo.
+- **Aplicativo Playground:** a plataforma gera as ações do site inserido, as revisa e implanta o aplicativo no Preparo automaticamente. Pule para [Revise as ações geradas](#review-generated-actions) para verificá-las ou alterá-las.
+- **Aplicativo com seus próprios repositórios:** escolha como criar ações na página do aplicativo, conforme descrito abaixo.
+
+**Neste guia:** saiba como gerar ações do seu site ou criá-las você mesmo e como revisar as ações geradas antes de implantar e testar o aplicativo.
 
 ## Escolher como criar ações
 
-Abra o aplicativo. Se o Adobe ainda estiver preparando sua infraestrutura, aguarde a conclusão da instalação.
+Essa opção se aplica a aplicativos com seus próprios repositórios. Abra a página do aplicativo.
 
 Na seção **[!UICONTROL Ações]**, **[!UICONTROL Como você deseja que as ações sejam compiladas?]** O oferece duas opções:
 
@@ -30,7 +33,7 @@ Na seção **[!UICONTROL Ações]**, **[!UICONTROL Como você deseja que as aç�
 | **[!UICONTROL Criar ações automaticamente]** | Você deseja que a plataforma analise seu site e gere ações sugeridas, código de manipulador, testes e widgets. Esse é o ponto de partida recomendado. |
 | **[!UICONTROL Eu mesmo vou criar ações]** | Você deseja definir cada ação e fornecer sua implementação sozinho. |
 
-Escolher a infraestrutura no assistente criar aplicativo não seleciona nenhuma dessas opções para você.
+A criação do aplicativo não seleciona nenhuma dessas opções para você.
 
 ## Gerar ações de um site {#generate-from-website}
 
@@ -77,7 +80,7 @@ Analise cada ação sugerida antes da implantação. Confirme se ela representa 
 1. Na página **[!UICONTROL Ações]**, selecione **[!UICONTROL Revisar]** para uma ação pronta.
 2. Revise a descrição da ação, os parâmetros de entrada, as anotações, a visibilidade e o manipulador gerado.
 3. Reveja a configuração e visualização do widget, se a ação tiver um widget.
-4. Inspecione o código gerado e os testes. Com a infraestrutura gerenciada do [!DNL LLM Apps], a plataforma abre solicitações de pull; com seus próprios repositórios, ela envia uma ramificação para cada repositório. Verifique o que é comportamento de amostra e o que deve ser substituído por integrações reais.
+4. Inspecione o código gerado e os testes. Em um aplicativo Playground, a plataforma abre solicitações de pull; com seus próprios repositórios, ela envia uma ramificação para cada repositório. Verifique o que é comportamento de amostra e o que deve ser substituído por integrações reais.
 5. Quando a ação estiver pronta, selecione **[!UICONTROL Marcar como revisado]**.
 6. Retorne à lista de ações e repita as ações restantes.
 
@@ -85,7 +88,7 @@ O editor de ação salva separa **[!UICONTROL Detalhes da ação]**, **[!UICONTR
 
 ![Revisão da ação gerada — a ramificação enviada explica como a ramificação é mesclada, com as guias do editor e Marcar como revisada](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Selecionar **[!UICONTROL Marcar como revisado]** mescla as alterações geradas se nenhum bloqueador de mesclagem permanecer: puxa solicitações com a infraestrutura gerenciada [!DNL LLM Apps], ramifica com seus próprios repositórios. Se uma solicitação de pull aberta bloquear a revisão, resolva o bloqueador e tente novamente. Não aprove uma implementação com falhas de geração de código não resolvidas ou mesclagem.
+Selecionar **[!UICONTROL Marcar como revisado]** mescla as alterações geradas se nenhum bloqueador de mesclagem permanecer: puxa solicitações em um aplicativo do Playground, ramifica com seus próprios repositórios. Se uma solicitação de pull aberta bloquear a revisão, resolva o bloqueador e tente novamente. Não aprove uma implementação com falhas de geração de código não resolvidas ou mesclagem.
 
 Com seus próprios repositórios, sua equipe também pode mesclar a ramificação com seu próprio processo, como uma solicitação de pull ou merge, antes de selecionar **[!UICONTROL Marcar como revisado]**. Se a plataforma não puder mesclar a própria ramificação, por exemplo, porque a ramificação de destino está protegida ou a ramificação tem conflitos, a revisão mostra qual ramificação mesclar em qual base. Mescle e selecione **[!UICONTROL Marcar como revisado]** novamente.
 
