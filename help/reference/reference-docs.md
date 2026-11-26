@@ -1,9 +1,9 @@
 ---
 title: Campos de ação e widget
 description: Definições de campo para metadados de ação, parâmetros, widgets, CSP e permissões em aplicativos Adobe LLM.
-source-git-commit: 0276ae4e4627e49157911ad579a42c0e77045eee
+source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
 workflow-type: tm+mt
-source-wordcount: '1173'
+source-wordcount: '1197'
 ht-degree: 2%
 ---
 
@@ -125,7 +125,7 @@ A Política de segurança de conteúdo controla com quais domínios externos o i
 
 ## Campos de extensão do ChatGPT {#chatgpt-extension-fields}
 
-Essas configurações opcionais são somente ChatGPT; elas não configuram o Claude ou outras plataformas LLM. A disponibilidade varia de acordo com o cliente ChatGPT. Para obter os requisitos e as etapas, consulte [Configurar extensões ChatGPT](/help/guides/chatgpt-extensions.md).
+Essas configurações opcionais usam metadados de extensão OpenAI. Os pontos de entrada globais também funcionam em [!DNL Claude] usando os mesmos metadados e configuração de `openai/`; essa compatibilidade não se estende às outras configurações desta seção. A disponibilidade varia conforme o host e o cliente. Para obter os requisitos e as etapas, consulte [Configurar extensões ChatGPT](/help/guides/chatgpt-extensions.md).
 
 ### Pontos de entrada e ícones de ação
 
@@ -133,7 +133,7 @@ Os pontos de entrada exigem um widget. Selecione qualquer combinação de Global
 
 | Texto | Descrição |
 |---|---|
-| **Onde os usuários podem abrir este aplicativo** | Caixas de seleção para Global (tela cheia da navegação), Thread (uma guia de conteúdo na conversa) e Arquivo (um visualizador personalizado para extensões de arquivo correspondentes). Vários tipos podem ser selecionados |
+| **Onde os usuários podem abrir este aplicativo** | As caixas de seleção para Global (abertura direta da navegação do ChatGPT ou Claude Artifact), Thread (uma guia de conteúdo do lado da conversa do ChatGPT) e File (um visualizador personalizado para extensões de arquivo correspondentes no ChatGPT). Vários tipos podem ser selecionados |
 | **URL do ícone** | Ícone de ação opcional compartilhado por seus pontos de entrada. Aceita um URL HTTP(S) ou URI de dados; prefira um URL de imagem HTTPS público. Alterar ou limpar o URL substitui qualquer variante de ícone salva |
 | **Extensões de arquivo** | Pelo menos uma extensão, como `.csv`, para um ponto de entrada File. O editor adiciona um ponto à esquerda quando omitido |
 
