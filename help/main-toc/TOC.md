@@ -1,8 +1,8 @@
 ---
 user-guide-title: Guia de aplicativos do LLM
 breadcrumb-title: Aplicativos de LLM
-user-guide-description: Crie, personalize, implante e teste experiências interativas em plataformas LLM compatíveis, como ChatGPT com aplicativos Adobe LLM.
-source-git-commit: 02e98d7cd1f577139186cdf5becafe1a500dface
+user-guide-description: Crie, personalize, implante e teste experiências interativas com plataformas LLM compatíveis, como o ChatGPT com aplicativos Adobe LLM.
+source-git-commit: 9d0aaec2bcbccb3a2c09cc1337795c9414cc3fd0
 workflow-type: tm+mt
 source-wordcount: '137'
 ht-degree: 5%
