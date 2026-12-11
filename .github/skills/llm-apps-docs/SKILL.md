@@ -61,7 +61,7 @@ apenas o comportamento que as evidências disponíveis suportam.
 
 ## Padrões editoriais
 
-- Endereçar o leitor diretamente e usar instruções imperativas: &quot;Selecione Salvar&quot;, não &quot;Você pode selecionar Salvar&quot;.
+- Trate o leitor diretamente e use instruções imperativas: &quot;Select Save&quot;, não &quot;You can select Save&quot;.
 - Coloque a meta antes da ação quando a finalidade precisar de explicação: &quot;Para adicionar um parâmetro, selecione Adicionar&quot;. Evite cláusulas de finalidade redundantes.
 - Prefira voz ativa e tempo presente. Nomeie o ator quando for importante: &quot;A plataforma gera o manipulador&quot;.
 - Substitua referências ambíguas como &quot;this&quot;, &quot;these&quot; ou &quot;it&quot; por um substantivo específico quando a referência não estiver clara.
