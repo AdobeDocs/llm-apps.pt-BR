@@ -54,14 +54,14 @@ apenas o comportamento que as evidências disponíveis suportam.
 - Diferencie o scaffold gerado da integração pronta para produção.
 - Evite nomes de trabalhadores internos, campos de banco de dados, tíquetes de implementação e detalhes instáveis do pipeline.
 - Não duplique tabelas de campo entre guias; vincule à referência.
-- Preservar a interface e as diretivas do Experience League: `[!DNL]`, &grave;&grave;, `[!IMPORTANT]`, `[!NOTE]` e `[!TIP]`.
+- Preservar a interface e as diretivas do Experience League: `[!DNL]`, ``, `[!IMPORTANT]`, `[!NOTE]` e `[!TIP]`.
 - Usar links internos relativos à raiz: `/help/...`.
 - Use as frases em maiúsculas e minúsculas para títulos e cabeçalhos, a menos que o rótulo de um produto exija o contrário.
 - Use o texto alternativo de imagem descritiva que explica a tela e o estado.
 
 ## Padrões editoriais
 
-- Endereçar o leitor diretamente e usar instruções imperativas: &quot;Selecione Salvar&quot;, não &quot;Você pode selecionar Salvar&quot;.
+- Trate o leitor diretamente e use instruções imperativas: &quot;Select Save&quot;, não &quot;You can select Save&quot;.
 - Coloque a meta antes da ação quando a finalidade precisar de explicação: &quot;Para adicionar um parâmetro, selecione Adicionar&quot;. Evite cláusulas de finalidade redundantes.
 - Prefira voz ativa e tempo presente. Nomeie o ator quando for importante: &quot;A plataforma gera o manipulador&quot;.
 - Substitua referências ambíguas como &quot;this&quot;, &quot;these&quot; ou &quot;it&quot; por um substantivo específico quando a referência não estiver clara.

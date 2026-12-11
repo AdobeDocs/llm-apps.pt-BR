@@ -2,7 +2,7 @@
 source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
 workflow-type: tm+mt
 source-wordcount: '2435'
-ht-degree: 1%
+ht-degree: 2%
 ---
 # Manifesto de captura de tela
 
@@ -28,7 +28,7 @@ Diretório de saída: `help/assets/guide-infrastructure/`
 | `playground-home.png` | Página do aplicativo Playground após a configuração: seu caminho para o lançamento, ambiente de Teste, cartões de ação gerados, Implantar. URL do ambiente de teste mascarado; chamadas em Copiar URL, Gerenciar ações, Implantar | Página do aplicativo Playground - testar link, ações geradas e implantar |
 | `playground-repository-access.png` | Configurações > Geral: Repositório (nomes mascarados) e Acesso ao repositório com a linha de convite descrita; nenhum convite enviado | Configurações do aplicativo - Acesso ao repositório |
 | `action-repository.png` | Programa e repositório do Cloud Manager selecionados, **Repositório validado** (cabeçalho do assistente cortado) | Configuração da infraestrutura de ação — programa e repositório do Cloud Manager selecionados |
-| `widget-source.png` | Origem do widget com **Selecionar repositório de widget manualmente** (Cloud Manager EDS marcado como Em breve; cabeçalho do assistente cortado) | Configuração da infraestrutura do widget - Origem do widget |
+| `widget-source.png` | Fonte do widget com **repositório do widget do Select manualmente** (EDS do Cloud Manager marcado como Em breve; cabeçalho do assistente cortado) | Configuração da infraestrutura do widget - Origem do widget |
 | `widget-repository.png` | Observação de repositório de widget não GitHub validado, **site do Edge Delivery Services** | Configuração da infraestrutura de widgets - repositório de widgets validado e seu site EDS vinculado |
 | `settings-repositories.png` | Configurações > Repositório com cartões de repositório do Cloud Manager e o site vinculado | Configurações do aplicativo - seção Repositório |
 

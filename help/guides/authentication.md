@@ -119,7 +119,7 @@ Para uma ação **[!UICONTROL Obrigatória]** ou **[!UICONTROL Opcional]**, adic
 
 Selecionar **[!UICONTROL Exigir autenticação em todas as ações]** altera as ações **[!UICONTROL Nenhuma]** para **[!UICONTROL Obrigatório]**, mas preserva as ações já definidas como **[!UICONTROL Opcional]**. Para exigir a entrada em cada ação, altere as **[!UICONTROL Opcionais]** linhas restantes para **[!UICONTROL Obrigatório]** individualmente. Desmarcar a caixa de seleção retorna cada ação como **[!UICONTROL Nenhuma]**.
 
-Selecione **[!UICONTROL Salvar]** quando terminar. As alterações no modo de autenticação e no escopo são salvas junto com as configurações no nível do aplicativo.
+Select **[!UICONTROL Salve]** quando terminar. As alterações no modo de autenticação e no escopo são salvas junto com as configurações no nível do aplicativo.
 
 >[!IMPORTANT]
 >
