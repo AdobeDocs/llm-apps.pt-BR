@@ -19,7 +19,7 @@ O [!DNL Adobe LLM Apps] permite que sua marca ofereça ações úteis — como d
 
 **Neste guia:** saiba o que o [!DNL LLM Apps] faz, os principais conceitos por trás de um aplicativo e como começar a criar seu primeiro aplicativo.
 
->[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
+>[!VIDEO](https://video.tv.adobe.com/v/3504879/?captions=por_br&learn=on&enablevpops)
 
 Você pode abrir [!DNL LLM Apps] de [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) ou ir diretamente para [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
