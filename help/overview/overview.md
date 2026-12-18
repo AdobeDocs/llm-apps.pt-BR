@@ -1,19 +1,25 @@
 ---
 title: Uma visão geral dos aplicativos Adobe LLM
 description: Saiba o que são os aplicativos Adobe LM, como funcionam e como começar a criar seu aplicativo.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: fbc1bfee7703e26ab739e08d214846d562bee95d
 workflow-type: tm+mt
-source-wordcount: '631'
-ht-degree: 0%
+source-wordcount: '693'
+ht-degree: 1%
 ---
 
 # Aplicativos Adobe LLM - Uma visão geral {#adobe-llm-apps-an-overview}
 
 ## O que é [!DNL Adobe LLM Apps]?
 
+>[!NOTE]
+>
+>O Adobe LLM Apps está disponível para todos os clientes do AEM as a Cloud Service e do AEM 6.5 AMS.
+
 O [!DNL Adobe LLM Apps] permite que sua marca ofereça ações úteis — como descoberta de produtos, verificações de disponibilidade ou reservas de serviços — dentro de assistentes de IA com suporte, como o [!DNL ChatGPT] e o [!DNL Claude].
 
->[!VIDEO](https://video.tv.adobe.com/v/3504879/?captions=por_br&learn=on&enablevpops)
+**Neste guia:** saiba o que o [!DNL LLM Apps] faz, os principais conceitos por trás de um aplicativo e como começar a criar seu primeiro aplicativo.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 Você pode abrir [!DNL LLM Apps] de [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) ou ir diretamente para [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -73,9 +79,11 @@ Para obter detalhes técnicos sobre o que criar e como os componentes funcionam 
 
 Crie seu aplicativo em três etapas:
 
-1. [Crie seu aplicativo](/help/guides/create-app.md). Selecione **[!UICONTROL Testar no Playground]** para obter um aplicativo pronto para teste criado em seu site ou **[!UICONTROL Criar Aplicativo LLM]** para usar seus próprios repositórios adicionados a [!DNL Cloud Manager].
+1. [Crie seu aplicativo](/help/guides/create-app.md). Select **[!UICONTROL Experimente no Playground]** para obter um aplicativo pronto para teste criado em seu site ou **[!UICONTROL Crie um Aplicativo LLM]** para usar seus próprios repositórios adicionados a [!DNL Cloud Manager].
 2. [Crie suas ações](/help/guides/creating-actions.md). Um aplicativo do Playground gera, revisa e implanta suas ações no Stage automaticamente. Para um aplicativo com seus próprios repositórios, peça à plataforma que analise seu site e gere ações ou crie você mesmo.
 3. [Implante e teste o aplicativo](/help/guides/deploy-your-app.md). Revise o trabalho gerado, implante no ambiente de preparo e teste em uma plataforma de LLM compatível.
+
+Para criar ou alterar um aplicativo com seus próprios repositórios, você precisa de permissões específicas do [!DNL Cloud Manager], Admin Console e AEM. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md).
 
 A geração automática oferece um ponto de partida com comportamento de amostra. Antes de disponibilizar o aplicativo para os clientes, [conecte os manipuladores aos seus sistemas](/help/guides/customize-handler.md) e [personalize os widgets](/help/guides/widgets.md).
 
