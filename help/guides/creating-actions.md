@@ -1,9 +1,9 @@
 ---
 title: Criar ações
 description: Gere ações do aplicativo Adobe LLM a partir de um site público, siga o progresso da geração, revise o trabalho gerado ou escolha a criação de ação manual.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1074'
+source-wordcount: '1104'
 ht-degree: 0%
 ---
 
@@ -26,6 +26,8 @@ A forma como você obtém as ações depende de como você [criou o aplicativo](
 
 Essa opção se aplica a aplicativos com seus próprios repositórios. Abra a página do aplicativo.
 
+Para criar ou revisar ações, você precisa de permissão para alterar o aplicativo. Se a página do aplicativo mostrar **[!UICONTROL Somente leitura]**, esses controles não estarão disponíveis; consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md#own-repositories).
+
 Na seção **[!UICONTROL Ações]**, **[!UICONTROL Como você deseja que as ações sejam compiladas?]** O oferece duas opções:
 
 | Opção | Use-o quando |
@@ -37,9 +39,9 @@ A criação do aplicativo não seleciona nenhuma dessas opções para você.
 
 ## Gerar ações de um site {#generate-from-website}
 
-1. Selecione **[!UICONTROL Criar ações automaticamente]**.
+1. **[!UICONTROL Criar ações automaticamente]** do Select.
 2. Em **[!UICONTROL Seu site]**, insira um site HTTPS público que represente os produtos, os serviços ou as tarefas do cliente da sua marca. Este exemplo usa `https://frescopa.coffee/`.
-3. Selecione **[!UICONTROL Criar minhas ações]**.
+3. Select **[!UICONTROL Criar minhas ações]**.
 
 ![Ações — geração automática selecionada com o site público inserido antes de iniciar](/help/assets/guide-creating-actions/build-choice.png)
 
@@ -49,7 +51,7 @@ Selecionar **[!UICONTROL Criar minhas ações]** inicia a geração; inserir ape
 
 ### Seguir o progresso da geração
 
-A página do aplicativo mostra **[!UICONTROL Ações sendo geradas]**. Selecione **[!UICONTROL Ir para ações]** ou abra **[!UICONTROL Ações]** da navegação para seguir o progresso.
+A página do aplicativo mostra **[!UICONTROL Ações sendo geradas]**. Select **[!UICONTROL Vá para ações]** ou abra **[!UICONTROL Ações]** da navegação para seguir o progresso.
 
 A interface do usuário estima até 30 minutos para geração. Saia da página e retorne posteriormente, se necessário.
 

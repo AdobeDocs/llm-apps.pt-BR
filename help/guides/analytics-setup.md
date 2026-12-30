@@ -1,9 +1,9 @@
 ---
 title: Configurar o Adobe Analytics e o Customer Journey Analytics
 description: Encaminhe eventos de aplicativos Adobe LLM para seu próprio conjunto de relatórios do Adobe Analytics e visualização de dados do Customer Journey Analytics por meio de uma sequência de dados do Adobe Experience Platform.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2976'
+source-wordcount: '3006'
 ht-degree: 2%
 ---
 
@@ -45,6 +45,7 @@ Você precisa:
 
 - **Um tempo de execução com suporte e o SDK.** Seu repositório de manipuladores deve usar o `@adobe/llm-apps-runtime` 1.2.0 ou posterior. Para widgets EDS, use o LLM Apps SDK 0.1.13 ou posterior. Para atualizar um aplicativo antigo para o tempo de execução mais recente e para o SDK antes de habilitar o Analytics, siga [Atualizar um aplicativo existente](/help/guides/upgrade-existing-app.md). Os aplicativos que atendem a esses requisitos não precisam de uma atualização.
 - **Os grupos de campos agênticos.** Sua organização deve estar habilitada para os grupos de campos Informações de Agentes e Evento de Conversa. Se esses grupos de campos não aparecerem quando você adicionar grupos de campos a um esquema, entre em contato com a equipe de conta da Adobe. Consulte [Implementar Insights de Conversa](https://experienceleague.adobe.com/pt-br/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). As chamadas de ação são registradas no campo `agenticExperience.tools` de Informações Agenciais, que está no Beta em [!DNL Experience Platform].
+- **Permissão para alterar o aplicativo.** Para um aplicativo com seus próprios repositórios, salve as configurações do Analytics e implante e altere o aplicativo. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform]permissões** para criar namespaces de identidade, esquemas, conjuntos de dados e fluxos de dados em sua sandbox.
 - **Para [!DNL Adobe Analytics]:** permissão para gerenciar conjuntos de relatórios e regras de processamento. Os administradores de produto têm ambos por padrão.
 - **Por [!DNL Customer Journey Analytics]:** acesso de administrador de produto para criar conexões e visualizações de dados.
@@ -227,10 +228,10 @@ Em seguida, copie a **[!UICONTROL ID da sequência de dados]** dos detalhes da s
 
 >[!IMPORTANT]
 >
->Depois de salvar, a sequência de dados é somente leitura nas Configurações do aplicativo. Entre em contato com a equipe de Aplicativos LLM para alterá-lo ou desativar o Analytics. Verifique a ID do fluxo de dados antes de salvar. Você ainda pode alterar o conjunto de relatórios e o conjunto de dados na própria sequência de dados.
+>Depois de salvar, a sequência de dados é somente leitura nas configurações do aplicativo. Entre em contato com a equipe de Aplicativos LLM para alterá-lo ou desativar o Analytics. Verifique a ID do fluxo de dados antes de salvar. Você ainda pode alterar o conjunto de relatórios e o conjunto de dados na própria sequência de dados.
 
 1. Abra o aplicativo e selecione **[!UICONTROL Configurações]** na navegação à esquerda.
-2. Selecione a guia **[!UICONTROL Analytics]**.
+2. Select na guia **[!UICONTROL Analytics]**.
 3. Ative **[!UICONTROL Habilitar Analytics]**.
 4. Em **[!UICONTROL ID da Sequência de Dados]**, cole a ID da [Etapa 5](#datastream).
 5. Em **[!UICONTROL Requisitos]**, selecione **[!UICONTROL Exibir detalhes]** e confirme se seu aplicativo atende a cada requisito.
@@ -291,7 +292,7 @@ Adicione estes campos de esquema como componentes:
 | Chamadas de ação com falha | `agenticExperience.tools.failed` | Dimensão |
 | Motivo da falha | `agenticExperience.tools.errorReason` | Dimensão |
 | Platform | `agenticExperience.agents.name` | Dimensão |
-| Tentativa do usuário | `conversation.prompt.raw.text` | Dimensão |
+| Intenção do usuário | `conversation.prompt.raw.text` | Dimensão |
 | Conversa | `conversation.conversationID` | Dimensão |
 | Rótulo do widget | `web.webInteraction.name` | Dimensão |
 
@@ -335,7 +336,7 @@ Quando os dados estiverem corretos, [implante seu aplicativo](/help/guides/deplo
 | A **Página** mostra `mcp:<code identifier>`, mas a **Intenção do Usuário** e os campos de ação estão vazios | Seu repositório de manipuladores usa o `@adobe/llm-apps-runtime` 1.2.0 ou posterior e você implantou após a atualização. Consulte [Antes de começar](#before-you-begin). |
 | **Intenção de Usuário** está vazia para algumas ações | A regra de processamento da [Etapa 4](#processing-rule) usa as variáveis de dados de contexto exatamente como mostradas, em minúsculas e na eVar correta. A ação tem a opção **[!UICONTROL Coletar intenção de usuário]** ativada. A regra se aplica somente aos dados coletados após você salvá-los. |
 | [!DNL Customer Journey Analytics] mostra menos eventos do que o conjunto de dados | **[!UICONTROL Importar todos os novos dados]** está ativado. Eventos sem uma identidade primária são ignorados, por exemplo, chamadas de ação de plataformas que não fornecem uma ID de usuário. |
-| Não é possível alterar a ID do fluxo de dados ou desativar o Analytics | Essas configurações são somente leitura nas Configurações do aplicativo após a ativação. Entre em contato com a equipe de Aplicativos LLM para obter ajuda. Para rotear dados para outro lugar, altere o conjunto de relatórios ou o conjunto de dados no próprio fluxo de dados. |
+| Não é possível alterar a ID do fluxo de dados ou desativar o Analytics | Essas configurações são somente leitura nas configurações do aplicativo após a ativação. Entre em contato com a equipe de Aplicativos LLM para obter ajuda. Para rotear dados para outro lugar, altere o conjunto de relatórios ou o conjunto de dados no próprio fluxo de dados. |
 
 ## O que vem a seguir {#whats-next}
 

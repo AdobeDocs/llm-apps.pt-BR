@@ -1,9 +1,9 @@
 ---
 title: Configurar extensões do ChatGPT
 description: Configure extensões ChatGPT, incluindo pontos de entrada globais também compatíveis com o Claude, com requisitos e solução de problemas.
-source-git-commit: 3fd5c8e72cdc46d96f9c4d9090431ea0d0c81234
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1891'
+source-wordcount: '1906'
 ht-degree: 0%
 ---
 
@@ -13,7 +13,7 @@ ht-degree: 0%
 >
 >Aplicativos LLM está disponível para todos os clientes do AEM Sites Cloud Service para desenvolver e gerenciar seus próprios aplicativos. Depois que a medição for iniciada, cada chamada de aplicativo será contabilizada nas Solicitações de conteúdo do AEM Sites do cliente. A Adobe anunciará a taxa de medição e a data de início antes de a medição entrar em vigor.
 
-Estas configurações usam metadados de extensão OpenAI e estão configuradas em **[!UICONTROL ChatGPT Extensions]**. **Pontos de entrada globais também funcionam em[!DNL Claude]** usando os mesmos `openai/` metadados; nenhuma configuração separada é necessária. Esta compatibilidade se aplica somente aos pontos de entrada Globais, não aos pontos de entrada de Thread ou Arquivo, às preferências de exibição, às menções do compositor ou aos recursos adicionais do widget ChatGPT neste guia.
+Estas configurações usam metadados de extensão OpenAI e estão configuradas em **[!UICONTROL ChatGPT Extensions]**. **Pontos de entrada globais também funcionam em[!DNL Claude]** usando os mesmos `openai/` metadados; nenhuma configuração separada é necessária. A preferência **[!UICONTROL Exibição inicial]** também se aplica a [!DNL Claude]. Pontos de entrada de thread e arquivo, modos de exibição com suporte, menções de compositor e os recursos adicionais de widget ChatGPT neste guia se aplicam apenas a [!DNL ChatGPT].
 
 Use as **[!UICONTROL Extensões ChatGPT]** para permitir que as pessoas abram seu aplicativo diretamente, mantenham-no ao lado de uma conversa, exibam arquivos com suporte ou localizem itens ao redigir uma mensagem.
 
@@ -25,7 +25,7 @@ Os contornos vermelhos nas capturas de tela realçam os controles usados nas eta
 
 Você precisa:
 
-- Um aplicativo LLM existente, permissão para editar suas ações e uma ação de trabalho para a tarefa.
+- Um Aplicativo LLM existente, permissão para alterá-lo e uma ação de trabalho para a tarefa. Se o aplicativo mostrar **[!UICONTROL Somente leitura]**, consulte [Aplicativos somente leitura](/help/guides/permissions.md#read-only).
 - Um widget publicado para abertura direta ou exibição de arquivo. As ações somente texto podem fornecer pesquisa de menção, mas não pontos de entrada.
 - `@adobe/llm-apps-runtime` 1.3.0 e, para os recursos do widget, `@adobe/llmapps-sdk` 0.2.1 ou versões posteriores com suporte. Peça ao mantenedor do aplicativo para confirmar ambas as versões e atualizar os scripts de widget fornecidos, se necessário.
 - Um aplicativo conectado e um cliente compatível. Para [!DNL ChatGPT], verifique o [suporte à plataforma](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
@@ -38,11 +38,11 @@ Você precisa:
 
 1. Abra o aplicativo e selecione **[!UICONTROL Ações]**.
 1. Abra a ação que deseja configurar.
-1. Selecione a guia **[!UICONTROL ChatGPT Extensions]**.
+1. Select na guia **[!UICONTROL ChatGPT Extensions]**.
 
 A guia também está disponível durante a criação da ação. Este guia usa uma ação existente e revisada.
 
-Selecione **[!UICONTROL Salvar alterações]** após a edição. Para publicar a configuração, siga [Implantar seu aplicativo](/help/guides/deploy-your-app.md) e [atualize a conexão ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) ou siga as [instruções de teste do conector Claude](/help/guides/test-in-claude.md).
+Select **[!UICONTROL Salvar alterações]** após a edição. Para publicar a configuração, siga [Implantar seu aplicativo](/help/guides/deploy-your-app.md) e [atualize a conexão ChatGPT](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) ou siga as [instruções de teste do conector Claude](/help/guides/test-in-claude.md).
 
 ## Escolha onde as pessoas abrem seu aplicativo {#configure-entrypoints}
 
@@ -124,13 +124,12 @@ Para um visualizador de catálogo CSV preparado:
 
 Em **[!UICONTROL Modo de exibição]**:
 
-1. Definir **[!UICONTROL Exibição quando iniciado pelo modelo]** como `inline`, `fullscreen` ou **[!UICONTROL Nenhuma preferência]**.
-1. Selecione os **[!UICONTROL Modos de exibição de recursos com suporte]** do widget: Em linha, Tela cheia ou ambos. Deixe ambos desmarcados para usar os padrões do host.
-1. Escolha **[!UICONTROL Exibição inicial do recurso]**. Se você selecionou modos compatíveis, o modo inicial deve ser incluído.
+1. Select os **[!UICONTROL Modos de exibição de recurso com suporte]** do widget: **[!UICONTROL Em linha]**, **[!UICONTROL Tela cheia]** ou ambos. Deixe ambos desmarcados para usar os padrões do host.
+1. Defina **[!UICONTROL Exibição inicial]** como **[!UICONTROL Padrão de host]**, **[!UICONTROL Em linha]** ou **[!UICONTROL Tela cheia]**. Se você selecionou modos compatíveis, o modo inicial deve ser incluído. A mesma preferência se aplica quando o modelo inicia o widget e em [!DNL Claude].
 
-Estas são as preferências; [!DNL ChatGPT] escolhe a apresentação final. A tela cheia não cria uma guia do painel lateral: use um ponto de entrada Thread para isso.
+Essas são as preferências; o host escolhe a apresentação final. A tela cheia não cria uma guia do painel lateral: use um ponto de entrada Thread para isso.
 
-![Modo de exibição - Em linha e Tela cheia desmarcados, exibição inicial do recurso definida como padrão do host e inicialização do modelo definida como Sem preferência](/help/assets/guide-chatgpt-extensions/display-settings.png)
+![Modo de exibição - Tela inteira e em linha desmarcada e Exibição inicial definida como padrão do host; contornos vermelhos marcam ambas as configurações](/help/assets/guide-chatgpt-extensions/display-settings.png)
 
 Verifique se o widget permanece utilizável em cada modo anunciado.
 
@@ -176,7 +175,7 @@ Mensagens básicas de widget e outras APIs padrão do SDK não são somente Chat
 
 ## Alterar ou remover uma extensão {#change-or-remove}
 
-Na mesma guia, desmarque a caixa de seleção do ponto de entrada ou desative **[!UICONTROL Habilitar menções ao compositor]**. Limpe Arquivo se nenhuma extensão permanecer. Para remover o ícone compartilhado, selecione **[!UICONTROL Ícone Limpar]**. Para restaurar os padrões de exibição, selecione **[!UICONTROL Nenhuma preferência]**, limpe os modos com suporte e selecione **[!UICONTROL Padrão de host]**.
+Na mesma guia, desmarque a caixa de seleção do ponto de entrada ou desative **[!UICONTROL Habilitar menções ao compositor]**. Limpe Arquivo se nenhuma extensão permanecer. Para remover o ícone compartilhado, selecione **[!UICONTROL Ícone Limpar]**. Para restaurar os padrões de exibição, limpe os modos com suporte e defina **[!UICONTROL Exibição inicial]** como **[!UICONTROL Padrão de host]**.
 
 A remoção de um ponto de entrada não exclui os arquivos de ação ou usuário. Consulte [regras e definições de campo](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -189,13 +188,13 @@ A remoção de um ponto de entrada não exclui os arquivos de ação ou usuário
 | Falha na configuração ou exibição do arquivo | Adicione uma extensão com suporte, confirme a entrada do Objeto `file` e use um cliente de área de trabalho compatível. O widget deve implementar esse formato de arquivo |
 | Falha ao salvar arquivo | Confirme a edição do suporte e a permissão de gravação. Reconciliar conflitos em vez de substituir o conteúdo mais recente; reduzir o conteúdo superdimensionado |
 | O URL do ícone não pode ser salvo | Insira um URL de imagem ou URI de dados válido ou limpe o ícone opcional. Preferir um URL de imagem HTTPS público |
-| A configuração de exibição foi rejeitada ou ignorada | Inclua o modo inicial entre os modos compatíveis. O ChatGPT controla a apresentação final |
+| A configuração de exibição foi rejeitada ou ignorada | Inclua o modo inicial entre os modos compatíveis. O anfitrião controla a apresentação final |
 | As menções não podem ser ativadas | Verifique o comportamento somente leitura, a visibilidade do aplicativo e a entrada `query`. Salve a remoção do provedor antigo antes de habilitar sua substituição |
 | A pesquisa não retorna itens ou um erro | Tente um item conhecido. Resultados vazios podem ser válidos; relatar itens conhecidos ausentes ou erros para o mantenedor da pesquisa |
-| As ações não podem ser carregadas | Use **[!UICONTROL Repetir o carregamento das ações do aplicativo]** ou **[!UICONTROL Atualizar ações do aplicativo]** quando oferecido |
+| As ações não podem ser carregadas | Usar **[!UICONTROL Repetir o carregamento das ações do aplicativo]** quando oferecido |
 | Falha na criação de rascunho | Verifique o suporte ao cliente. Não enviar automaticamente uma mensagem que foi concebida como rascunho |
 | Alterações salvas ausentes | Implante no ambiente testado, atualize a conexão e confirme se as alterações do widget foram publicadas |
-| Blocos de ponto de entrada de Configurações sem suporte salvos | Marque as caixas de seleção Global, Thread ou Arquivo compatíveis ou deixe todas desmarcadas |
+| Blocos de ponto de entrada de Configurações sem suporte salvos | Select as caixas de seleção Global, Thread ou Arquivo compatíveis, ou deixe todas desmarcadas |
 
 Para obter suporte, registre o aplicativo, o ambiente, o cliente, a etapa com falha e o erro visível. Não inclua tokens, URLs privados ou dados confidenciais.
 

@@ -1,9 +1,9 @@
 ---
 title: Preparar seu aplicativo para envio por ChatGPT
 description: Use os aplicativos Adobe LLM para preparar o pacote de envio, o relatório de preparação e as gravações de teste do seu aplicativo, em seguida, envie o aplicativo no portal OpenAI.
-source-git-commit: faa25ef012ea10a592fcc79460aa5ca7ad537cf8
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1453'
+source-wordcount: '1488'
 ht-degree: 0%
 ---
 
@@ -23,6 +23,7 @@ Para listar seu aplicativo no diretório de plug-in do [!DNL ChatGPT], carregue 
 
 ## Antes de começar
 
+- Verifique se você pode fazer alterações no aplicativo. Salvar detalhes de envio e preparar um pacote alteram o aplicativo, portanto, um aplicativo somente leitura não pode ser preparado. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md#own-repositories).
 - [Implante seu aplicativo](/help/guides/deploy-your-app.md) para **Produção**. [!DNL LLM Apps] envia suas solicitações de teste para a versão de Produção do seu aplicativo.
 - Verifique se as ações que deseja publicar foram revisadas e ativadas.
 - Prepare o nome do editor e os URLs da página de suporte, a política de privacidade e os termos de serviço.
@@ -35,7 +36,7 @@ Depois de implantar seu aplicativo para produção pela primeira vez, a página 
 
 ![Preparar para envio - o status de preparação de Produção e Configurar](/help/assets/guide-submission/submission-card.png)
 
-Selecione **[!UICONTROL Configurar]**. Posteriormente, o botão no cartão é alterado para mostrar a próxima etapa, como **[!UICONTROL Exibir progresso]** ou **[!UICONTROL Exibir resultados]**.
+Select **[!UICONTROL Configuração]**. Posteriormente, o botão no cartão é alterado para mostrar a próxima etapa, como **[!UICONTROL Exibir progresso]** ou **[!UICONTROL Exibir resultados]**.
 
 A caixa de diálogo **[!UICONTROL Preparar para envio]** é aberta. Ele tem três seções: **[!UICONTROL Configurar e preparar]**, **[!UICONTROL Resultados]** e **[!UICONTROL Histórico de execução]**.
 
@@ -70,8 +71,8 @@ A preparação usa apenas os detalhes e os ícones que você salvou.
 Em **[!UICONTROL Preparar seu pacote]**, verifique a **[!UICONTROL Disponibilidade]**. **[!UICONTROL Pronto para preparar]** significa que os detalhes salvos atendem aos requisitos. Caso contrário, a seção lista o que está faltando, como um detalhe necessário ou uma implantação de Produção bem-sucedida.
 
 1. Leia **[!UICONTROL O que acontece quando você se prepara]**. [!DNL LLM Apps] cria o pacote e envia solicitações de teste para o aplicativo implantado. Isso pode levar vários minutos e as solicitações de teste podem aparecer nas análises do aplicativo.
-2. Selecione a **[!UICONTROL Compreendo que isso chamará meu aplicativo implantado para preparar evidências da revisão.]** caixa de seleção
-3. Selecione **[!UICONTROL Preparar pacote]**.
+2. O Select **[!UICONTROL Entendo que isso chamará meu aplicativo implantado para preparar evidências da revisão.]** caixa de seleção
+3. Select **[!UICONTROL Preparar pacote]**.
 
 ![Preparar seu pacote - Pronto para preparar, caixa de seleção de confirmação e Preparar pacote](/help/assets/guide-submission/submission-prepare.png)
 
@@ -99,7 +100,7 @@ As gravações vêm do ambiente de teste [!DNL LLM Apps]. Eles não significam q
 
 ![Antes de enviar - detalhes restantes, detalhes de Atualização e verificações de pacote](/help/assets/guide-submission/submission-before-submit.png)
 
-Se você alterar seu aplicativo ou seus detalhes após a preparação, **[!UICONTROL Resultados]** mostrará **[!UICONTROL Aplicativo ou entradas alteradas desde esta execução]**. Selecione **[!UICONTROL Preparar novamente]** para criar um novo pacote do aplicativo e dos detalhes atuais. **[!UICONTROL Executar histórico]** lista as preparações anteriores. Abrir um não altera os detalhes salvos.
+Se você alterar seu aplicativo ou seus detalhes após a preparação, **[!UICONTROL Resultados]** mostrará **[!UICONTROL Aplicativo ou entradas alteradas desde esta execução]**. Select **[!UICONTROL Prepare novamente]** para criar um novo pacote com base no aplicativo e nos detalhes atuais. **[!UICONTROL Executar histórico]** lista as preparações anteriores. Abrir um não altera os detalhes salvos.
 
 ## Enviar no portal OpenAI
 

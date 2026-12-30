@@ -1,9 +1,9 @@
 ---
 title: Configurar variáveis e segredos do aplicativo
 description: Adicione variáveis específicas do ambiente ao aplicativo Aplicativos Adobe LLM, leia-as em um manipulador de ação, implante e solucione problemas comuns.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '1184'
+source-wordcount: '1216'
 ht-degree: 0%
 ---
 
@@ -27,6 +27,7 @@ As variáveis mantêm configurações não confidenciais. Os segredos são desti
 
 Você precisa:
 
+- **Permissão para alterar o aplicativo.** Para um aplicativo com seus próprios repositórios, se o aplicativo mostrar **[!UICONTROL Somente leitura]**, não será possível adicionar, atualizar ou excluir variáveis. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md#read-only).
 - **Acesse o repositório do manipulador do seu aplicativo** para atualizar manipuladores que precisam ler variáveis.
 - **`@adobe/llm-apps-runtime`1.1.0 ou posterior** nesse repositório. Verifique a versão antes de usar o auxiliar abaixo.
 
@@ -55,7 +56,7 @@ Este exemplo usa a variável não sensível `GREETING_PREFIX` com o valor `Good 
 1. Abra o aplicativo e selecione **[!UICONTROL Configurações]** na navegação à esquerda.
 2. Abra a guia **[!UICONTROL Variáveis e segredos]**.
 3. Em **[!UICONTROL Workspace]**, selecione **[!UICONTROL Estágio]** ou **[!UICONTROL Produção]**.
-4. Selecione **[!UICONTROL Adicionar]**.
+4. Select **[!UICONTROL Adicionar]**.
 
    ![Variáveis e segredos — espaço de trabalho vazio do Palco com o botão Adicionar](/help/assets/guide-app-variables/variables-empty.png)
 
@@ -122,7 +123,7 @@ Para configurar o outro ambiente, selecione-o no **[!UICONTROL Workspace]**, rep
 
 ### Atualizar uma variável {#update-or-delete}
 
-1. Selecione o controle de edição na linha da variável.
+1. Select o controle de edição na linha da variável.
 2. Revise o **[!UICONTROL Valor atual]** da variável e insira um **[!UICONTROL Novo valor]**.
 
    ![Atualizar GREETING_PREFIX — altere o valor de Bom dia para Olá](/help/assets/guide-app-variables/update-variable-dialog.png)
@@ -135,7 +136,7 @@ A atualização de uma variável altera apenas seu valor. Você **não pode** re
 ### Excluir uma variável {#delete-a-variable}
 
 1. Verifique se alguma ação ainda requer a variável. Se necessário, atualize e envie por push o manipulador **primeiro**.
-2. Selecione o controle de exclusão na linha da variável. Para excluir várias entradas, marque suas caixas de seleção e escolha **[!UICONTROL Excluir]**.
+2. Select o controle delete na linha da variável. Para excluir várias entradas, marque suas caixas de seleção e escolha **[!UICONTROL Excluir]**.
 3. Revise os nomes na caixa de diálogo de confirmação e selecione **[!UICONTROL Excluir]**.
 
    ![Excluir GREETING_PREFIX — confirme a exclusão permanente](/help/assets/guide-app-variables/delete-variable-dialog.png)

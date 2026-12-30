@@ -1,7 +1,7 @@
 ---
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2435'
+source-wordcount: '2517'
 ht-degree: 2%
 ---
 # Manifesto de captura de tela
@@ -24,7 +24,7 @@ Diretório de saída: `help/assets/guide-infrastructure/`
 | Nome de arquivo | Estado e contexto útil | Texto alternativo sugerido |
 |---|---|---|
 | `create-options.png` | Cabeçalho da página de boas-vindas com **Criar aplicativo LLM** e **Testar no Playground** e suas legendas; saudação mascarada; chamadas de retorno em ambos os botões | Página de boas-vindas - Criar aplicativo LLM e experimentar no Playground |
-| `playground-app-details.png` | Caixa de diálogo **Detalhes do aplicativo** do playground: nome da correção, site público, **Acessamos seu site.**, nenhum programa selecionado; chamar na URL do site e Verificar site. Descartar depois | Crie seu aplicativo LLM - Detalhes do aplicativo Playground com um URL de site marcado |
+| `playground-app-details.png` | Caixa de diálogo **Detalhes do aplicativo** do Playground: nome da correção, site público, um programa do AEM e ambiente do AEM selecionados (valores mascarados), e observação dos gerentes; chamada em **Quem pode gerenciar este aplicativo?**. Descartar depois | Crie seu aplicativo LLM - Detalhes do aplicativo Playground com o programa e o ambiente do AEM |
 | `playground-home.png` | Página do aplicativo Playground após a configuração: seu caminho para o lançamento, ambiente de Teste, cartões de ação gerados, Implantar. URL do ambiente de teste mascarado; chamadas em Copiar URL, Gerenciar ações, Implantar | Página do aplicativo Playground - testar link, ações geradas e implantar |
 | `playground-repository-access.png` | Configurações > Geral: Repositório (nomes mascarados) e Acesso ao repositório com a linha de convite descrita; nenhum convite enviado | Configurações do aplicativo - Acesso ao repositório |
 | `action-repository.png` | Programa e repositório do Cloud Manager selecionados, **Repositório validado** (cabeçalho do assistente cortado) | Configuração da infraestrutura de ação — programa e repositório do Cloud Manager selecionados |
@@ -32,7 +32,12 @@ Diretório de saída: `help/assets/guide-infrastructure/`
 | `widget-repository.png` | Observação de repositório de widget não GitHub validado, **site do Edge Delivery Services** | Configuração da infraestrutura de widgets - repositório de widgets validado e seu site EDS vinculado |
 | `settings-repositories.png` | Configurações > Repositório com cartões de repositório do Cloud Manager e o site vinculado | Configurações do aplicativo - seção Repositório |
 
-Última captura de `create-options.png`, `playground-app-details.png`, `playground-home.png` e
+Última captura de `playground-app-details.png`: 2026-12-18, interface local (`main` em 9c1ccb1) dentro do Palco Unificado
+Shell, Frescopa valores de fixação em um assistente não salvo que foi descartado. Também usado por
+`/help/guides/permissions.md`. Ainda não verificado na produção. O controle **Verificar site** foi removido
+da interface do usuário (b3c3251) e não é mais documentado.
+
+Última captura de `create-options.png`, `playground-home.png` e
 `playground-repository-access.png`: 2026-11-26, interface local (`main` em cd2e7ba) dentro do Stage Unified
 Shell (`experience-stage.adobe.com`), aplicativo de fixação Frescopa Playground. Ainda não verificado na produção.
 Não capturado: a página de progresso de configuração do Playground (requer a criação de um aplicativo) e o repositório próprio
@@ -153,7 +158,7 @@ revistos.
 | `thread-entrypoint-open.png` | Painel inicial ao lado de uma conversa | Painel inicial aberto ao lado de uma conversa no ChatGPT |
 | `file-entrypoint.png` | Ponto de entrada de arquivo não salvo com .csv | Ponto de entrada do arquivo - ofereça um visualizador personalizado para arquivos CSV |
 | `entrypoint-icon.png` | URL do ícone opcional não salvo compartilhado pelos pontos de entrada selecionados da ação | Ícone de ponto de entrada - defina um ícone de ação compartilhada opcional |
-| `display-settings.png` | Preferência de inicialização do modelo, modos de recursos compatíveis e exibição inicial nos padrões do host | Modo de exibição - preferências de lançamento de recurso e modelo nos padrões |
+| `display-settings.png` | Modos de exibição de recursos com suporte (Em linha, Tela cheia) e **Exibição inicial** nos padrões do host; chamadas em ambos. Última captura 2026-12-18 de uma caixa de diálogo **Criar nova ação** não salva (interface de usuário local `main` em 9c1ccb1, Shell Unificado de Preparo), cancelada posteriormente | Modo de exibição - modos compatíveis e Exibição inicial nos padrões |
 | `composer-mentions.png` | Pesquisar menções somente texto com a opção de menção ativada | Menções de pesquisa - ativadas menções ao compositor |
 | `composer-mentions-query.png` | Detalhes da ação Pesquisar menções com uma entrada de consulta de sequência opcional | Menções de pesquisa - entrada opcional de sequência de caracteres chamada query |
 | `composer-mentions-conflict.png` | Desativação da opção de menção e do aviso ao nomear o provedor existente | As menções do compositor não estão disponíveis porque as menções de pesquisa já são o provedor |

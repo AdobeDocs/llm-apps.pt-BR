@@ -1,9 +1,9 @@
 ---
 title: Implante seu aplicativo
 description: Saiba como implantar seu aplicativo Adobe LLM no preparo e na produção usando a interface do usuário de aplicativos LLM.
-source-git-commit: 9b2ec369baba5d533088d2dd4adefcb80f5c9727
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '458'
+source-wordcount: '486'
 ht-degree: 0%
 ---
 
@@ -17,11 +17,13 @@ Depois de analisar as ações geradas ou enviar seu próprio código de manipula
 
 **Neste guia:** saiba como implantar seu aplicativo no Stage, verificar o resultado da implantação e copiar a URL do servidor MCP para teste. Implantar para produção após o teste ser bem-sucedido.
 
+Para implantar um aplicativo com seus próprios repositórios, você precisa de [permissão para alterar o aplicativo](/help/guides/permissions.md#own-repositories). Se o aplicativo mostrar **[!UICONTROL Somente leitura]**, **[!UICONTROL Implantar]** não estará disponível; consulte [Aplicativos somente leitura](/help/guides/permissions.md#read-only).
+
 ## Iniciar a implantação
 
 Abra a página Detalhes do aplicativo e selecione **[!UICONTROL Implantar]**.
 
-Selecione o ambiente de destino e selecione **[!UICONTROL Implantar]**.
+Select o ambiente de destino e selecione **[!UICONTROL Implantar]**.
 
 Se os seus manipuladores usarem [variáveis de aplicativo](/help/guides/app-variables.md), configure-as para o ambiente de destino antes de implantar. As variáveis adicionadas, atualizadas ou excluídas entram em vigor nessa implantação; Preparo e Produção têm valores independentes.
 
@@ -40,13 +42,13 @@ A implantação é executada em quatro etapas:
 
 ## Depois de uma implantação bem-sucedida
 
-Quando todas as etapas forem concluídas, a caixa de diálogo exibirá **Implantação bem-sucedida**.
+Quando todas as etapas forem concluídas, a caixa de diálogo exibirá **[!UICONTROL Implantação bem-sucedida]**.
 
-Para fechar a caixa de diálogo, selecione **Fechar**. Na página Detalhes do aplicativo, navegue até **[!UICONTROL Testar o aplicativo]**:
+Para fechar a caixa de diálogo, selecione **[!UICONTROL Fechar]**. Na página Detalhes do aplicativo, navegue até **[!UICONTROL Testar o aplicativo]**:
 
 ![Detalhes do aplicativo — copie a URL do servidor MCP](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Cada ambiente implantado mostra um URL de servidor MCP. Selecione **[!UICONTROL Copiar URL]** e use-a para criar um plug-in ou conector na plataforma LLM de destino.
+Cada ambiente implantado mostra um URL de servidor MCP. Select **[!UICONTROL Copie a URL]** e use-a para criar um plug-in ou conector na plataforma LLM de destino.
 
 A seção **Histórico de implantação** mostra as últimas 10 implantações:
 
