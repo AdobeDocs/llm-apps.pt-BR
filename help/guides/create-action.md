@@ -1,9 +1,9 @@
 ---
 title: Criar uma ação do zero
 description: Defina uma ação nos aplicativos Adobe LLM e, em seguida, crie seu manipulador e widget EDS com um assistente de codificação de IA ou manualmente, teste-a e implante-a.
-source-git-commit: a01299ed1498ad865a87dffed1d956e049a76586
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2431'
+source-wordcount: '2453'
 ht-degree: 0%
 ---
 
@@ -29,6 +29,7 @@ Você precisa:
 
 - Um aplicativo LLM.
 - Acesso ao manipulador do aplicativo e aos repositórios EDS. Para um aplicativo Playground, [convide-se como colaborador](/help/guides/create-app.md#playground-repository-access).
+- Para um aplicativo com seus próprios repositórios, [permissão para alterar o aplicativo](/help/guides/permissions.md#own-repositories). Se o aplicativo mostrar **[!UICONTROL Somente leitura]**, consulte [Aplicativos somente leitura](/help/guides/permissions.md#read-only).
 
 ## Como uma ação se encaixa
 
@@ -275,7 +276,7 @@ Se a página do widget ainda não existir, deixe os URLs de modelo vazios por en
 
 ## Salvar a ação
 
-Selecione **[!UICONTROL Criar nova ação]**. A ação aparece na página Ações com um selo **Não implantado**.
+Select **[!UICONTROL Criar nova ação]**. A ação aparece na página Ações com um selo **Não implantado**.
 
 Salvar cria os metadados, mas a ação ainda precisa de um manipulador.
 
@@ -566,7 +567,7 @@ Widget URL:
 https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 ```
 
-Use a origem em que seu site de EDS fornece a página. O nome do site do EDS pode diferir dos nomes do repositório e do proprietário do GitHub. Adicione essa origem aos domínios de conexão e de recursos da **[!UICONTROL Configuração da CSP]**, além de qualquer outra origem da qual o widget seja carregado. Selecione **[!UICONTROL Salvar alterações]**.
+Use a origem em que seu site de EDS fornece a página. O nome do site do EDS pode diferir dos nomes do repositório e do proprietário do GitHub. Adicione essa origem aos domínios de conexão e de recursos da **[!UICONTROL Configuração da CSP]**, além de qualquer outra origem da qual o widget seja carregado. Select **[!UICONTROL Salvar alterações]**.
 
 As configurações do widget salvas entrarão em vigor na próxima implantação.
 

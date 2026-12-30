@@ -1,9 +1,9 @@
 ---
 title: Autentique usuários finais com seu próprio provedor de identidade
 description: Ative a autenticação de usuário final para seu aplicativo Adobe LLM para que uma plataforma LLM compatível faça com que o usuário entre com seu provedor de identidade antes de chamar ações protegidas.
-source-git-commit: 2dcff804a95a6efba55312810e0b5744df882a00
+source-git-commit: 7f5f2947430cd0ae50fe18d827b1fbd7a0efaa84
 workflow-type: tm+mt
-source-wordcount: '2151'
+source-wordcount: '2161'
 ht-degree: 0%
 ---
 
@@ -54,6 +54,7 @@ Configurar autenticação **por ambiente**. O **[!UICONTROL Preparo]** e a **[!U
 - Um provedor de identidade OAuth 2.1 ou OpenID Connect que emite tokens de acesso **JWT** assinados com um algoritmo assimétrico. Não há suporte para tokens opacos e tokens assinados por HMAC. Consulte [Requisitos de token](/help/reference/authentication-reference.md#token-requirements).
 - Acesso de administrador a esse provedor de identidade para registrar uma API e um cliente.
 - Seu aplicativo foi implantado pelo menos uma vez no ambiente que você está configurando. O URL do servidor MCP implantado é o valor para o qual os tokens devem ter escopo.
+- Para um aplicativo com seus próprios repositórios, [permissão para alterar o aplicativo](/help/guides/permissions.md#own-repositories). Se o aplicativo mostrar **[!UICONTROL Somente leitura]**, consulte [Aplicativos somente leitura](/help/guides/permissions.md#read-only).
 
 ## Copiar o identificador de recurso
 
@@ -135,7 +136,7 @@ O [!DNL ChatGPT] oferece suporte a modos de autenticação mistos em um aplicati
 
 >[!NOTE]
 >
->O tempo de execução atual suporta esse comportamento de autenticação mista, verificado em relação à versão 1.1.5. Aplicativos implantados mais antigos podem exigir uma atualização e reimplantação em tempo de execução. Algumas compilações de interface ainda mostram um aviso herdado de que o Claude requer autenticação para todo o conector. Verifique o tempo de execução implantado e use a opção **[!UICONTROL Entrar quando necessário]** atual do Claude, em vez de depender do aviso.
+>O tempo de execução atual suporta esse comportamento de autenticação mista, verificado em relação à versão 1.1.5. Aplicativos implantados mais antigos podem exigir uma atualização e reimplantação em tempo de execução. Verifique o tempo de execução implantado e use a opção atual **[!UICONTROL Entrar quando necessário]** do Claude.
 
 ## Implantar a alteração
 
@@ -210,7 +211,7 @@ Seu plug-in ou conector existente usa a configuração atualizada após a implan
 
 ### [!DNL ChatGPT]
 
-Na caixa de diálogo **[!UICONTROL Novo Plug-in]**, defina a **[!UICONTROL Autenticação]** para corresponder à forma como você configurou as ações do aplicativo:
+Em [chatgpt.com/plugins](https://chatgpt.com/plugins), selecione **[!UICONTROL Adicionar]** e **[!UICONTROL Adicionar servidor MCP personalizado]**. Escolha o método de autenticação que corresponde a como você configurou as ações do aplicativo:
 
 | Ações do seu aplicativo | Selecionar |
 |--------------------|--------|

@@ -1,9 +1,9 @@
 ---
 title: Criar seu aplicativo
 description: Crie um aplicativo Adobe LLM no Playground a partir de seu site ou com seus próprios repositórios adicionados ao Cloud Manager.
-source-git-commit: cb0a377f77718998dbadf839cbc8337fc81f6f75
+source-git-commit: 62aaf04d1baea91a6df4cf052a05831007a739e0
 workflow-type: tm+mt
-source-wordcount: '2451'
+source-wordcount: '2546'
 ht-degree: 0%
 ---
 
@@ -26,7 +26,7 @@ Abra os [Aplicativos Adobe LLM](https://experience.adobe.com/llm-apps). A págin
 | | **[!UICONTROL Testar no Playground]** | **[!UICONTROL Criar aplicativo LLM]** |
 |---|---|---|
 | Use-o para | Explore a experiência em minutos com um aplicativo pronto para testar criado em seu site. | Crie um aplicativo nos repositórios que possui. |
-| Você fornece | Um nome de aplicativo, o URL do site, um programa AEM e uma região de dados. | Dois repositórios adicionados a [!DNL Cloud Manager], um nome de aplicativo e uma região de dados. |
+| Você fornece | Um nome de aplicativo, o URL do site, um programa e um ambiente do AEM, e uma região de dados. | Dois repositórios adicionados a [!DNL Cloud Manager], um nome de aplicativo, um ambiente AEM e uma região de dados. Você também precisa de [permissões nesse ambiente](/help/guides/permissions.md#own-repositories). |
 | Repositórios | O Adobe os cria e hospeda em [!DNL GitHub]. Você pode convidar colaboradores para trabalharem neles. | Seus repositórios, em [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket] ou [!DNL Azure DevOps]. |
 | Ações | O Adobe analisa o site, gera as ações, as revisa e implanta o aplicativo no Stage automaticamente, geralmente em 30 a 40 minutos. | Você inicia a geração de ação a partir da página do aplicativo ou cria ações por conta própria, depois as revisa e implanta. |
 
@@ -37,16 +37,15 @@ A interface descreve o Playground como um ambiente de sandbox: o site de produç
 1. Na página de boas-vindas, selecione **[!UICONTROL Testar no Playground]**. Você também pode selecionar **[!UICONTROL Criar um aplicativo do Playground]** no menu ao lado de **Seu aplicativo** na página de um aplicativo com seus próprios repositórios.
 1. Insira o **[!UICONTROL Nome do Aplicativo LLM]**. Use um nome que identifique a marca ou experiência, como *Frescopa Coffee*.
 1. Insira a **[!UICONTROL URL do site]** de um site público que represente os produtos, serviços ou tarefas do cliente da sua marca, por exemplo `https://frescopa.coffee/`. A plataforma analisa este site para gerar as ações do aplicativo. Use um site que você está autorizado a analisar.
-1. Selecione **[!UICONTROL Verificar site]**. A plataforma abre o site da mesma forma que durante a geração, o que pode levar até um minuto. Continuar quando **[!UICONTROL Acessarmos seu site.]** é exibida. Se a verificação informar que o site não pode ser acessado, corrija o endereço e verifique novamente.
-1. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, selecione um programa do AEM. Usuários com a função de Desenvolvedor do AEM nesse programa podem criar e implantar o aplicativo. Seu programa do AEM não foi alterado.
+1. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, selecione o **[!UICONTROL programa AEM]** e o **[!UICONTROL ambiente AEM]** ao qual o aplicativo pertence. Seu programa e ambiente do AEM não são alterados.
 1. Em **[!UICONTROL região de dados do Application Insights]**, escolha **[!UICONTROL Estados Unidos (EUA)]** ou **[!UICONTROL Europa (UE)]**.
 1. Selecione **[!UICONTROL Criar aplicativo]**.
 
-![Criar seu aplicativo LLM — Detalhes do aplicativo Playground com o nome do aplicativo, uma URL de site verificada, o programa AEM e a região de dados; a estrutura de tópicos vermelha marca a URL do site e Verificar site](/help/assets/guide-infrastructure/playground-app-details.png)
+![Crie seu aplicativo LLM — Detalhes do aplicativo Playground com o nome do aplicativo, a URL do site, um programa AEM selecionado e o ambiente AEM (nomes mascarados), além da região de dados; as marcas de estrutura de tópicos vermelhas Quem pode gerenciar este aplicativo?](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->O programa AEM e a região de dados do Application Insights não podem ser alterados após a criação do aplicativo. A região determina onde os dados do Application Insights do aplicativo são armazenados.
+>O programa AEM, o ambiente AEM e a região de dados do Application Insights não podem ser alterados após a criação do aplicativo. A região determina onde os dados do Application Insights do aplicativo são armazenados.
 
 Para sair sem criar o aplicativo, selecione **[!UICONTROL Cancelar]** e **[!UICONTROL Descartar]**.
 
@@ -103,9 +102,9 @@ O [!DNL LLM Apps] alcança seus repositórios por meio do [!DNL Cloud Manager], 
 
 ### Antes de começar {#own-repositories-prerequisites}
 
-- Acesso ao programa [!DNL Cloud Manager] ao qual o aplicativo pertencerá.
-- Dois repositórios, um para manipuladores de ação e outro para widgets. Repositórios vazios são adequados, incluindo um repositório que contém somente o arquivo README cujo host Git foi criado.
-- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/pt-br/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
+- As permissões para gerenciar aplicativos no ambiente do AEM ao qual o aplicativo pertencerá: acesso ao programa [!DNL Cloud Manager], função de **Desenvolvedor**, direito de [!DNL App Builder] e associação de **Administradores do AEM** no ambiente. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md).
+- Dois repositórios no mesmo programa [!DNL Cloud Manager], um para manipuladores de ação e outro para widgets. Repositórios vazios são adequados, incluindo um repositório que contém somente o arquivo README cujo host Git foi criado.
+- Ambos os repositórios [adicionados ao Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) como repositórios privados, com propriedade validada e status **Pronto**. [!DNL Cloud Manager] deve ser capaz de gravar neles; um token de acesso somente leitura não é suficiente.
 
 Somente os repositórios que você hospeda são listados. Repositórios hospedados pela Adobe em [!DNL Cloud Manager] não são suportados.
 
@@ -147,7 +146,7 @@ Os widgets são respostas visuais opcionais anexadas a ações, como cartões de
 
    ![Configuração da infraestrutura do widget — Origem do widget com Selecionar repositório do widget manualmente](/help/assets/guide-infrastructure/widget-source.png)
 
-2. Em **[!UICONTROL programa Cloud Manager]**, selecione o programa que contém o repositório de widgets. Ele pode diferir do programa do repositório de ações.
+2. O **[!UICONTROL programa Cloud Manager]** é o programa do repositório de ações e não pode ser alterado.
 3. Em **[!UICONTROL repositório do Edge Delivery Services]**, selecione o repositório de widgets. Não selecione o repositório de ações.
 4. Selecione **[!UICONTROL Validar repositório]**. A validação inicializa um repositório vazio com o modelo do AEM. Um repositório existente deve ser um projeto de EDS compatível.
 
@@ -207,15 +206,18 @@ Se a validação falhar, siga a mensagem para verificar o [acesso ao site do AEM
 A última etapa do assistente é **[!UICONTROL Detalhes do aplicativo]**.
 
 1. Insira o **[!UICONTROL Nome do Aplicativo LLM]**. Use um nome que identifique a marca ou experiência, como *Frescopa Coffee*.
-2. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, o assistente mostra o programa do seu repositório de ações. Ela não pode ser alterada aqui.
-3. Em **[!UICONTROL região de dados do Application Insights]**, escolha **[!UICONTROL Estados Unidos (EUA)]** ou **[!UICONTROL Europa (UE)]**.
-4. Selecione **[!UICONTROL Criar aplicativo]**.
+2. Em **[!UICONTROL Quem pode gerenciar este aplicativo?]**, o **[!UICONTROL programa AEM]** é o programa do seu repositório de ações. Ela não pode ser alterada aqui.
+3. Em **[!UICONTROL Ambiente AEM]**, selecione o ambiente ao qual o aplicativo pertence. O aplicativo herda suas permissões deste ambiente: as pessoas podem gerenciar o aplicativo se estiverem listadas em **[!UICONTROL Usuários]** no perfil de **Administradores do AEM** para Autor ou Publicação deste ambiente, e também tiverem a função de **Desenvolvedor** e o acesso de [!DNL App Builder] na sua organização. Somente os ambientes que atendem a esses requisitos são listados. Consulte [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md).
+4. Em **[!UICONTROL região de dados do Application Insights]**, escolha **[!UICONTROL Estados Unidos (EUA)]** ou **[!UICONTROL Europa (UE)]**.
+5. Selecione **[!UICONTROL Criar aplicativo]**.
 
 >[!IMPORTANT]
 >
->O programa AEM e a região de dados do Application Insights não podem ser alterados após a criação do aplicativo. A região determina onde os dados do Application Insights do aplicativo são armazenados.
+>O programa AEM, o ambiente AEM e a região de dados do Application Insights não podem ser alterados após a criação do aplicativo. A região determina onde os dados do Application Insights do aplicativo são armazenados.
 
-Se nenhum programa do AEM estiver disponível, peça acesso ao administrador. Se o carregamento dos programas falhar, selecione **[!UICONTROL Repetir o carregamento dos programas]**.
+Vincular o aplicativo não altera nada em seu programa ou ambiente do AEM.
+
+Se nenhum programa do AEM estiver disponível, peça acesso ao administrador. Se o carregamento dos programas falhar, selecione **[!UICONTROL Repetir o carregamento dos programas]**. Se nenhum ambiente estiver qualificado, peça aos administradores o acesso ausente descrito em [Permissões para criar e gerenciar aplicativos](/help/guides/permissions.md#own-repositories).
 
 O assistente abre a página do aplicativo após a criação. A criação do aplicativo **não** inicia a geração da ação; inicie-a a partir da página do aplicativo.
 
